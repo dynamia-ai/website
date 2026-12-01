@@ -2296,6 +2296,13 @@
         "readPreview": "Read the event preview"
       },
       "items": {
+        "redHatOpenShift": {
+          "title": "Dynamia × Red Hat Joint Livestream",
+          "channel": "· Dynamia WeChat Channels",
+          "body": "Dynamia HAMi Enterprise is now deeply integrated with Red Hat OpenShift, and its container images have passed Red Hat certification. The livestream will show how to request GPUs in OpenShift AI and inspect actual usage.",
+          "photoAlt": "Dynamia HAMi Enterprise certification page in the Red Hat Ecosystem Catalog",
+          "date": "2026.12.03 · 20:00 UTC+8 · Livestream preview"
+        },
         "communityNight": {
           "title": "HAMi Incubating Community Night",
           "city": "Shanghai",

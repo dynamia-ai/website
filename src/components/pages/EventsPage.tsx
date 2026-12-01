@@ -22,6 +22,16 @@ interface EventItem {
 
 const EVENTS: EventItem[] = [
   {
+    slug: 'dynamia-red-hat-openshift-livestream',
+    titleKey: 'items.redHatOpenShift.title',
+    dateKey: 'items.redHatOpenShift.date',
+    placeKey: 'items.redHatOpenShift.channel',
+    bodyKey: 'items.redHatOpenShift.body',
+    ctaKey: 'ui.readPreview',
+    image: '/images/events/dynamia-red-hat-openshift-livestream/redhat-ecosystem-directory.png',
+    imageAltKey: 'items.redHatOpenShift.photoAlt',
+  },
+  {
     slug: 'hami-incubating-community-night',
     titleKey: 'items.communityNight.title',
     dateKey: 'items.communityNight.date',
