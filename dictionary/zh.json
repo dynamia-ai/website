@@ -2600,6 +2600,13 @@
         "readPreview": "阅读活动预告"
       },
       "items": {
+        "redHatOpenShift": {
+          "title": "密瓜智能 × 红帽 Red Hat 联合直播",
+          "channel": "· 密瓜智能视频号",
+          "body": "密瓜智能 HAMi 企业版完成与红帽 OpenShift 的深度适配，相关容器镜像通过红帽认证。本次直播将演示如何在 OpenShift AI 中申请 GPU 并查看实际用量。",
+          "photoAlt": "红帽生态系统目录中的 Dynamia HAMi Enterprise 认证页面",
+          "date": "2026.12.03 · 20:00 · 直播预告"
+        },
         "communityNight": {
           "title": "HAMi Incubating Community Night",
           "city": "· 上海",
