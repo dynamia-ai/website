@@ -1207,6 +1207,7 @@
               "memoryHardIsolation": "Speicher-Hartisolierung",
               "computeHardIsolation": "Kern-Hartisolierung",
               "oversubscription": "Speicher- & Kern-UEberbuchung",
+              "oversubscriptionMonitoring": "GPU-Speicherüberbuchung und Swap-Monitoring",
               "hamiTurboMode": "HAMi Turbo-Modus",
               "autoScaling": "Auto-Skalierung ohne Neustart",
               "taskPriority": "Aufgabenprioritaet & Praeemption",
@@ -1239,6 +1240,9 @@
             "rows": {
               "observability": "Multi-Cluster-Observability (Cluster / App / GPU)",
               "gpuMonitoring": "GPU-Hardwareueberwachung",
+              "llmInferenceMetrics": "vLLM-/SGLang-Inferenzmetriken",
+              "nativeWorkloads": "Native Workloads (Deployment / LWS)",
+              "workloadTemplates": "Workload-Vorlagen und Erstellung",
               "alertPolicies": "Umfassende Alarmrichtlinien",
               "turnKeyGui": "Schluesselfertige GUI (Multi-Cluster-Dashboard, Kontingente, Workload)",
               "strategyEditor": "Visueller Binpack/Spread-Strategie-Editor",
