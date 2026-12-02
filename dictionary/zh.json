@@ -1511,6 +1511,7 @@
               "memoryHardIsolation": "显存共享强隔离",
               "computeHardIsolation": "算力共享强隔离",
               "oversubscription": "显存、算力超卖",
+              "oversubscriptionMonitoring": "显存超卖交换监控",
               "hamiTurboMode": "HAMi Turbo 模式",
               "autoScaling": "应用无缝自动扩缩容（不重启）",
               "taskPriority": "任务优先级抢占",
@@ -1543,7 +1544,9 @@
             "rows": {
               "observability": "多集群一站式可观测（集群 / 应用 / GPU）",
               "gpuMonitoring": "GPU 硬件监控",
-              "alertPolicies": "全面完整的告警策略",
+              "llmInferenceMetrics": "vLLM / SGLang 推理指标监控",
+              "workloadTemplates": "工作负载模板管理",
+              "alertPolicies": "完整的告警策略",
               "turnKeyGui": "一站式 GUI（多集群 Dashboard / 资源 / 配额 / 工作负载）",
               "strategyEditor": "可视化 Binpack / Spread 策略",
               "lcm": "完备多集群生命周期管理（LCM）",

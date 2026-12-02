@@ -1207,6 +1207,7 @@
               "memoryHardIsolation": "Memory hard isolation",
               "computeHardIsolation": "Compute hard isolation",
               "oversubscription": "Memory & compute oversubscription",
+              "oversubscriptionMonitoring": "Memory oversubscription swap monitoring",
               "hamiTurboMode": "HAMi Turbo mode",
               "autoScaling": "Auto-scaling without restart",
               "taskPriority": "Task priority & preemption",
@@ -1239,6 +1240,8 @@
             "rows": {
               "observability": "Multi-cluster observability (cluster / app / GPU)",
               "gpuMonitoring": "GPU hardware monitoring",
+              "llmInferenceMetrics": "Monitoring for vLLM / SGLang inference metrics",
+              "workloadTemplates": "Workload template management",
               "alertPolicies": "Comprehensive alert policies",
               "turnKeyGui": "Turn-key GUI (multi-cluster dashboard, quota, workload)",
               "strategyEditor": "Visual Binpack / Spread strategy editor",

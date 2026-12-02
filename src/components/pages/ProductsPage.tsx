@@ -53,6 +53,7 @@ const MATRIX_GROUPS: MatrixGroup[] = [
       {key: 'memoryHardIsolation', support: [false, true, true]},
       {key: 'computeHardIsolation', support: [false, true, true]},
       {key: 'oversubscription', support: [false, true, true]},
+      {key: 'oversubscriptionMonitoring', support: [false, false, true]},
       {key: 'hamiTurboMode', support: [false, true, true]},
       {key: 'autoScaling', support: [false, true, true]},
       {key: 'taskPriority', support: [true, true, true]},
@@ -85,6 +86,8 @@ const MATRIX_GROUPS: MatrixGroup[] = [
     rows: [
       {key: 'observability', support: [false, false, true]},
       {key: 'gpuMonitoring', support: [false, false, true]},
+      {key: 'llmInferenceMetrics', support: [false, false, true]},
+      {key: 'workloadTemplates', support: [false, false, true]},
       {key: 'alertPolicies', support: [false, true, true]},
       {key: 'turnKeyGui', support: [false, false, true]},
       {key: 'strategyEditor', support: [false, false, true]},
