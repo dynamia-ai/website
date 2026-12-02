@@ -1544,10 +1544,9 @@
             "rows": {
               "observability": "多集群一站式可观测（集群 / 应用 / GPU）",
               "gpuMonitoring": "GPU 硬件监控",
-              "llmInferenceMetrics": "vLLM / SGLang 推理指标",
-              "nativeWorkloads": "原生工作负载接入（Deployment / LWS）",
-              "workloadTemplates": "工作负载模板管理与创建",
-              "alertPolicies": "全面完整的告警策略",
+              "llmInferenceMetrics": "vLLM / SGLang 推理指标监控",
+              "workloadTemplates": "工作负载模板管理",
+              "alertPolicies": "完整的告警策略",
               "turnKeyGui": "一站式 GUI（多集群 Dashboard / 资源 / 配额 / 工作负载）",
               "strategyEditor": "可视化 Binpack / Spread 策略",
               "lcm": "完备多集群生命周期管理（LCM）",

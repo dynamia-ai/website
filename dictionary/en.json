@@ -1240,9 +1240,8 @@
             "rows": {
               "observability": "Multi-cluster observability (cluster / app / GPU)",
               "gpuMonitoring": "GPU hardware monitoring",
-              "llmInferenceMetrics": "vLLM / SGLang inference metrics",
-              "nativeWorkloads": "Native workloads (Deployment / LWS)",
-              "workloadTemplates": "Workload templates and creation",
+              "llmInferenceMetrics": "Monitoring for vLLM / SGLang inference metrics",
+              "workloadTemplates": "Workload template management",
               "alertPolicies": "Comprehensive alert policies",
               "turnKeyGui": "Turn-key GUI (multi-cluster dashboard, quota, workload)",
               "strategyEditor": "Visual Binpack / Spread strategy editor",

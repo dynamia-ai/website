@@ -87,7 +87,6 @@ const MATRIX_GROUPS: MatrixGroup[] = [
       {key: 'observability', support: [false, false, true]},
       {key: 'gpuMonitoring', support: [false, false, true]},
       {key: 'llmInferenceMetrics', support: [false, false, true]},
-      {key: 'nativeWorkloads', support: [false, false, true]},
       {key: 'workloadTemplates', support: [false, false, true]},
       {key: 'alertPolicies', support: [false, true, true]},
       {key: 'turnKeyGui', support: [false, false, true]},
