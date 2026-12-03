@@ -22,6 +22,16 @@ interface EventItem {
 
 const EVENTS: EventItem[] = [
   {
+    slug: 'kubecon-na-2026-ai-infrastructure-notes',
+    titleKey: 'items.kubeconNaNotes.title',
+    dateKey: 'items.kubeconNaNotes.date',
+    placeKey: 'places.saltLakeCity',
+    bodyKey: 'items.kubeconNaNotes.body',
+    ctaKey: 'ui.readRecap',
+    image: '/images/events/kubecon-na-2026-ai-infrastructure-notes/kubecon-na-hami-booth.jpg',
+    imageAltKey: 'items.kubeconNaNotes.photoAlt',
+  },
+  {
     slug: 'dynamia-red-hat-openshift-livestream',
     titleKey: 'items.redHatOpenShift.title',
     dateKey: 'items.redHatOpenShift.date',

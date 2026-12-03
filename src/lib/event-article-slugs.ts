@@ -3,6 +3,7 @@
  * When adding an event article, update this list once.
  */
 export const EVENT_ARTICLE_SLUGS = [
+  "kubecon-na-2026-ai-infrastructure-notes",
   "dynamia-red-hat-openshift-livestream",
   "hami-incubating-community-night",
   "hami-meetup-shanghai-2026",
