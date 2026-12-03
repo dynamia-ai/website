@@ -1,11 +1,11 @@
 ---
 title: "KubeCon NA 2026 手记：开放生态下的 AI 基础设施新格局"
+linktitle: "KubeCon NA 2026 手记"
 date: "2026-12-03"
 author: "密瓜智能"
 excerpt: "从盐湖城 KubeCon NA 2026 现场出发，密瓜智能联合创始人、HAMi 作者李孟轩分享开源协作、异构算力管理与 AI 基础设施演进的观察。"
 category: "Events"
-coverDisplay: "image"
-coverImage: "/images/blog/kubecon-na-2026-ai-infrastructure-notes/cover.png"
+coverImage: "/images/events/kubecon-na-2026-ai-infrastructure-notes/cover.png"
 tags:
   - KubeCon NA 2026
   - HAMi
@@ -42,7 +42,7 @@ tags:
 
 **所以这次大会，我最深的感悟、其实很简单：我们远比自己想的更受欢迎。**
 
-![KubeCon NA 2026 HAMi 展台前的现场交流](/images/blog/kubecon-na-2026-ai-infrastructure-notes/kubecon-na-hami-booth.jpg)
+![KubeCon NA 2026 HAMi 展台前的现场交流](/images/events/kubecon-na-2026-ai-infrastructure-notes/kubecon-na-hami-booth.jpg "no-caption")
 
 ## 二、没有放之四海而皆准的方案
 
@@ -122,7 +122,7 @@ llm-d 的 EPP 会根据推理实例的缓存状态做请求路由，让相同前
 
 > 目前，密瓜智能 HAMi 企业版已完成与红帽 OpenShift 的兼容适配，相关容器组件镜像已通过红帽认证。已经采用 OpenShift 的企业，可以在现有平台上引入相关算力管理能力。
 
-![李孟轩与嘉宾在 Cloud Native AI + Inference Day 分享现场合影](/images/blog/kubecon-na-2026-ai-infrastructure-notes/inference-day.jpg)
+![李孟轩与嘉宾在 Cloud Native AI + Inference Day 分享现场合影](/images/events/kubecon-na-2026-ai-infrastructure-notes/inference-day.jpg "no-caption")
 
 ### Maintainer Track：异构集群怎么优化
 
@@ -139,7 +139,7 @@ Maintainer Track 是我自己关于异构 AI 集群优化的分享，主要介�
 
 或许企业和团队真正需要的，是按需取份额，而不全是一张张整卡。无论是部分 GPU、整卡、多卡，还是跨节点资源，都能够在统一的管理体系下进行分配与调度。
 
-![HAMi Maintainer Track 分享现场的结束页](/images/blog/kubecon-na-2026-ai-infrastructure-notes/maintainer-track.jpg)
+![HAMi Maintainer Track 分享现场的结束页](/images/events/kubecon-na-2026-ai-infrastructure-notes/maintainer-track.jpg "no-caption")
 
 ### ContribFest：从零开始动手
 
@@ -153,7 +153,7 @@ Maintainer Track 是我自己关于异构 AI 集群优化的分享，主要介�
 
 从开源社区的 Maintainer 身份出发，技术分享只是其中一部分工作，如何让大家真正理解项目、参与项目，更值得我们长期投入。
 
-![HAMi 展台前的动手实践交流现场](/images/blog/kubecon-na-2026-ai-infrastructure-notes/contribfest.jpg)
+![HAMi 展台前的动手实践交流现场](/images/events/kubecon-na-2026-ai-infrastructure-notes/contribfest.jpg "no-caption")
 
 ## 五、下一阶段会往哪走？
 

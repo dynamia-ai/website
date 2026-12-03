@@ -2299,6 +2299,12 @@
         "readPreview": "Veranstaltungsvorschau lesen"
       },
       "items": {
+        "kubeconNaNotes": {
+          "title": "Notizen von der KubeCon NA 2026: Eine neue KI-Infrastrukturlandschaft im offenen Ökosystem",
+          "body": "Von Salt Lake City berichtet Dynamia-Mitgründer und HAMi-Autor Mengxuan Li über Open-Source-Zusammenarbeit, heterogenes Rechenressourcenmanagement und die Entwicklung der KI-Infrastruktur.",
+          "photoAlt": "Gespräche am HAMi-Stand während der KubeCon NA 2026",
+          "date": "09.–12.11.2026 · Veranstaltungsrückblick"
+        },
         "redHatOpenShift": {
           "title": "Dynamia × Red Hat: Gemeinsamer Livestream",
           "channel": "· Dynamia auf WeChat Channels",
@@ -2367,6 +2373,7 @@
         }
       },
       "places": {
+        "saltLakeCity": "· Salt Lake City, Utah",
         "shanghai": "Shanghai",
         "shenzhen": "Shenzhen",
         "beijing": "Peking",

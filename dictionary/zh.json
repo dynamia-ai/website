@@ -2603,6 +2603,12 @@
         "readPreview": "阅读活动预告"
       },
       "items": {
+        "kubeconNaNotes": {
+          "title": "KubeCon NA 2026 手记：开放生态下的 AI 基础设施新格局",
+          "body": "密瓜智能联合创始人、HAMi 作者李孟轩从盐湖城现场出发，分享对开源协作、异构算力管理与 AI 基础设施演进的观察。",
+          "photoAlt": "KubeCon NA 2026 HAMi 展台前的现场交流",
+          "date": "2026.11.09—11.12 · 活动回顾"
+        },
         "redHatOpenShift": {
           "title": "密瓜智能 × 红帽 Red Hat 联合直播",
           "channel": "· 密瓜智能视频号",
@@ -2671,6 +2677,7 @@
         }
       },
       "places": {
+        "saltLakeCity": "· 美国盐湖城",
         "shanghai": "· 上海",
         "shenzhen": "· 深圳",
         "beijing": "· 北京",
