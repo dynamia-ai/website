@@ -37,6 +37,15 @@
   padding-left: 24px;
   margin: 14px 0 24px;
 }
+.article-prose ul {
+  list-style-type: disc;
+}
+.article-prose ul ul {
+  list-style-type: circle;
+}
+.article-prose ol {
+  list-style-type: decimal;
+}
 .article-prose li {
   padding-left: 4px;
   margin: 7px 0;
