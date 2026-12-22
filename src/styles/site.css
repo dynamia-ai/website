@@ -38,74 +38,76 @@ html:has(.site-root) {
   font-size: 15px;
   line-height: 1.7;
 }
-.site-root button,
-.site-root input,
-.site-root select,
-.site-root textarea {
+/* Keep base element defaults at (0,0,1) so page stylesheets (article.css,
+ * cases.css, etc.) win regardless of production CSS chunk load order. */
+:where(.site-root) button,
+:where(.site-root) input,
+:where(.site-root) select,
+:where(.site-root) textarea {
   font: inherit;
 }
-.site-root button,
-.site-root a {
+:where(.site-root) button,
+:where(.site-root) a {
   -webkit-tap-highlight-color: transparent;
 }
-.site-root button {
+:where(.site-root) button {
   cursor: pointer;
 }
-.site-root a {
+:where(.site-root) a {
   color: inherit;
   text-decoration: none;
 }
-.site-root button {
+:where(.site-root) button {
   color: inherit;
 }
-.site-root button:focus-visible,
-.site-root a:focus-visible,
-.site-root input:focus-visible,
-.site-root select:focus-visible,
-.site-root textarea:focus-visible {
+:where(.site-root) button:focus-visible,
+:where(.site-root) a:focus-visible,
+:where(.site-root) input:focus-visible,
+:where(.site-root) select:focus-visible,
+:where(.site-root) textarea:focus-visible {
   outline: 3px solid #76b988;
   outline-offset: 5px;
 }
-.site-root button:disabled {
+:where(.site-root) button:disabled {
   cursor: default;
 }
 .site-root ::selection {
   background: #def0bd;
 }
-.site-root h1,
-.site-root h2,
-.site-root h3,
-.site-root h4,
-.site-root p {
+:where(.site-root) h1,
+:where(.site-root) h2,
+:where(.site-root) h3,
+:where(.site-root) h4,
+:where(.site-root) p {
   margin: 0;
 }
-.site-root h1,
-.site-root h2,
-.site-root h3,
-.site-root h4 {
+:where(.site-root) h1,
+:where(.site-root) h2,
+:where(.site-root) h3,
+:where(.site-root) h4 {
   line-height: 1.3;
   letter-spacing: -0.035em;
 }
-.site-root p {
+:where(.site-root) p {
   color: var(--muted);
 }
-.site-root h1 {
+:where(.site-root) h1 {
   font-size: clamp(38px, 4.3vw, 64px);
   font-weight: 650;
   line-height: 1.23;
 }
-.site-root h2 {
+:where(.site-root) h2 {
   font-size: clamp(28px, 3vw, 42px);
   font-weight: 650;
 }
-.site-root h3 {
+:where(.site-root) h3 {
   font-size: 23px;
   font-weight: 620;
 }
-.site-root h4 {
+:where(.site-root) h4 {
   font-size: 18px;
 }
-.site-root img {
+:where(.site-root) img {
   max-width: 100%;
 }
 .wrap {
