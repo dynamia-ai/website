@@ -931,7 +931,7 @@
         "positioning": "The Open Kernel for AI Infrastructure",
         "description": "An AI infrastructure company specializing in GPU virtualization and heterogeneous compute management. Through sharing, isolation and scheduling, we help different types of GPUs work more efficiently within existing AI platforms.",
         "bookDemo": "Book a demo ",
-        "loadingGithubStars": "Loading GitHub stars",
+        "githubStarsTitle": "Total GitHub stars across {count} open-source repositories in the HAMi ecosystem",
         "githubStars": "GitHub Stars",
         "motionAlt": "HAMi heterogeneous GPU sharing and scheduling demo",
         "usersLabel": "Our users",

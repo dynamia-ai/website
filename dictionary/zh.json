@@ -1235,7 +1235,7 @@
         "positioning": "The Open Kernel for AI Infrastructure",
         "description": "专注 GPU 虚拟化与异构算力管理的 AI 基础设施企业。通过共享、隔离与调度，让不同类型的 GPU 在现有 AI 平台中得到更高效的使用。",
         "bookDemo": "预约产品演示 ",
-        "loadingGithubStars": "正在获取 GitHub 星标数",
+        "githubStarsTitle": "HAMi 生态中 {count} 个开源仓库的 GitHub 星标总数",
         "githubStars": "GitHub Stars",
         "motionAlt": "HAMi 异构 GPU 共享与调度演示",
         "usersLabel": "我们的用户",

@@ -1,13 +1,12 @@
 import seed from '@/data/hami-metrics-cache.json';
 
 export interface HamiMetricsCache {
-  stars: number;
   pulls: number;
   contributors: number;
   fetchedAt: string;
 }
 
-type MetricKey = 'stars' | 'pulls' | 'contributors';
+type MetricKey = 'pulls' | 'contributors';
 
 let memory: HamiMetricsCache | null = null;
 
@@ -15,8 +14,6 @@ function isValidCache(value: unknown): value is HamiMetricsCache {
   if (!value || typeof value !== 'object') return false;
   const data = value as Record<string, unknown>;
   return (
-    Number.isSafeInteger(data.stars) &&
-    (data.stars as number) >= 0 &&
     Number.isSafeInteger(data.pulls) &&
     (data.pulls as number) >= 0 &&
     Number.isSafeInteger(data.contributors) &&
@@ -29,7 +26,6 @@ function isValidCache(value: unknown): value is HamiMetricsCache {
 export function readHamiMetricsCache(): HamiMetricsCache {
   if (memory && isValidCache(memory)) return memory;
   memory = {
-    stars: seed.stars,
     pulls: seed.pulls,
     contributors: seed.contributors,
     fetchedAt: seed.fetchedAt,

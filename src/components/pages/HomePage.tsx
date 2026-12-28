@@ -2,6 +2,7 @@ import {getLocale, getTranslations} from 'next-intl/server';
 import SiteArrow from '@/components/layout/SiteArrow';
 import SiteChevron from '@/components/layout/SiteChevron';
 import {localizedPath} from '@/utils/i18n';
+import {HAMI_STAR_REPOSITORY_COUNT} from '@/lib/site/hamiGithubStars';
 import {websitePath} from '@/lib/site/links';
 import {HamiLiveStat, HamiLiveStatsProvider} from '@/components/layout/HamiLiveStats';
 import HomeWhySection from '@/components/pages/HomeWhySection';
@@ -99,6 +100,7 @@ const ECOSYSTEM_SCHEDULERS: EcosystemScheduler[] = [
 export default async function HomePage() {
   const t = await getTranslations('sitePages.home');
   const locale = await getLocale();
+  const githubStarsTitle = t('hero.githubStarsTitle', {count: HAMI_STAR_REPOSITORY_COUNT});
   const faqItems = t.raw('faq.items') as HomeFaqItem[];
   const userNames = t.raw('hero.users') as Record<string, string>;
   const vendorNames = t.raw('ecosystem.vendors') as Record<string, string>;
@@ -160,9 +162,9 @@ export default async function HomePage() {
             </div>
             <div className="actions">
               <a className="btn primary" href={localizedPath(websitePath('/contact-sales'), locale)}>{t('hero.bookDemo')}</a>
-              <a className="star-proof" href="https://github.com/Project-HAMi/HAMi" target="_blank" rel="noopener" title={t('hero.loadingGithubStars')}>
+              <a className="star-proof" href="https://github.com/Project-HAMi" target="_blank" rel="noopener" title={githubStarsTitle}>
                 <span aria-hidden={true}>{t('ui.star')}</span>
-                <b><HamiLiveStat kind="stars" placeholder={t('ui.emDash')} /></b>
+                <b><HamiLiveStat kind="stars" /></b>
                 <span>{t('hero.githubStars')}</span>
                 <SiteArrow variant="link" />
               </a>
@@ -348,7 +350,7 @@ export default async function HomePage() {
               {t('community.leadAfter')}
             </p>
           </div>
-          <HomeCommunityMetrics />
+          <HomeCommunityMetrics githubStarsTitle={githubStarsTitle} />
           <div className="community-section-link">
             <a href={localizedPath(websitePath("/opensource"), locale)}>
               {t('community.exploreLink')}

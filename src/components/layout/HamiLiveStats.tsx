@@ -1,6 +1,8 @@
 'use client';
 
 import {createContext, useContext, useEffect, useState, type ReactNode} from 'react';
+import {useFormatter, useTranslations} from 'next-intl';
+import seed from '@/data/hami-metrics-cache.json';
 import {fetchHamiLiveStats, formatPulls, type HamiLiveStats} from '@/lib/site/hamiLiveStats';
 
 const HamiLiveStatsContext = createContext<HamiLiveStats>({
@@ -33,15 +35,16 @@ type StatKind = 'stars' | 'contributors' | 'pulls';
 
 interface HamiLiveStatProps {
   kind: StatKind;
-  placeholder: string;
   className?: string;
   'aria-hidden'?: boolean | 'true' | 'false';
 }
 
-export function HamiLiveStat({kind, placeholder, className, ...rest}: HamiLiveStatProps) {
+export function HamiLiveStat({kind, className, ...rest}: HamiLiveStatProps) {
   const stats = useContext(HamiLiveStatsContext);
-  let value: string = placeholder;
-  if (kind === 'stars' && stats.stars != null) value = String(stats.stars);
+  const t = useTranslations('sitePages.home.ui');
+  const format = useFormatter();
+  let value = t('emDash');
+  if (kind === 'stars') value = format.number(stats.stars ?? seed.stars);
   if (kind === 'contributors' && stats.contributors != null) value = String(stats.contributors);
   if (kind === 'pulls' && stats.pulls != null) value = formatPulls(stats.pulls);
   return (

@@ -1836,11 +1836,6 @@
   object-fit: contain;
 }
 
-.star-proof [data-github-stars] {
-  font-variant-numeric: tabular-nums;
-  min-width: 2ch;
-}
-
 .vendor-logo-grid .ecosystem-unlinked .brand-tile {
   height: 112px;
   display: flex;
