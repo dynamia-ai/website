@@ -4,7 +4,11 @@ import {useEffect, useRef} from 'react';
 import {useTranslations} from 'next-intl';
 import {HamiLiveStat} from '@/components/layout/HamiLiveStats';
 
-export default function HomeCommunityMetrics() {
+interface HomeCommunityMetricsProps {
+  githubStarsTitle: string;
+}
+
+export default function HomeCommunityMetrics({githubStarsTitle}: HomeCommunityMetricsProps) {
   const t = useTranslations('sitePages.home');
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -52,18 +56,16 @@ export default function HomeCommunityMetrics() {
     };
   }, []);
 
-  const placeholder = t('ui.emDash');
-
   return (
     <div className="community-metrics" ref={rootRef}>
-      <div className="community-number-row">
+      <div className="community-number-row" title={githubStarsTitle}>
         <div className="community-metric-label">
           <svg viewBox="0 0 24 24" aria-hidden={true}><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg>
           <span>{t('community.metrics.githubStars')}</span>
         </div>
         <div className="community-number">
-          <HamiLiveStat kind="stars" placeholder={placeholder} />
-          <HamiLiveStat kind="stars" placeholder={placeholder} className="lit-number" aria-hidden={true} />
+          <HamiLiveStat kind="stars" />
+          <HamiLiveStat kind="stars" className="lit-number" aria-hidden={true} />
         </div>
       </div>
       <div className="community-number-row">
@@ -75,8 +77,8 @@ export default function HomeCommunityMetrics() {
           <span>{t('community.metrics.contributors')}</span>
         </div>
         <div className="community-number">
-          <HamiLiveStat kind="contributors" placeholder={placeholder} />
-          <HamiLiveStat kind="contributors" placeholder={placeholder} className="lit-number" aria-hidden={true} />
+          <HamiLiveStat kind="contributors" />
+          <HamiLiveStat kind="contributors" className="lit-number" aria-hidden={true} />
         </div>
       </div>
       <div className="community-number-row">
@@ -85,8 +87,8 @@ export default function HomeCommunityMetrics() {
           <span>{t('community.metrics.installations')}</span>
         </div>
         <div className="community-number">
-          <HamiLiveStat kind="pulls" placeholder={placeholder} />
-          <HamiLiveStat kind="pulls" placeholder={placeholder} className="lit-number" aria-hidden={true} />
+          <HamiLiveStat kind="pulls" />
+          <HamiLiveStat kind="pulls" className="lit-number" aria-hidden={true} />
         </div>
       </div>
       <div className="community-number-row">

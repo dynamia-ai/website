@@ -931,7 +931,7 @@
         "positioning": "Der offene Kern für KI-Infrastruktur",
         "description": "Ein Unternehmen für KI-Infrastruktur, spezialisiert auf GPU-Virtualisierung und die Verwaltung heterogener Rechenressourcen. Durch Sharing, Isolation und Scheduling ermöglichen wir den effizienteren Einsatz unterschiedlicher GPUs in bestehenden KI-Plattformen.",
         "bookDemo": "Demo vereinbaren ",
-        "loadingGithubStars": "GitHub-Sterne werden geladen",
+        "githubStarsTitle": "GitHub-Sterne aus {count} Open-Source-Repositories im HAMi-Ökosystem insgesamt",
         "githubStars": "GitHub Stars",
         "motionAlt": "Demo: Heterogene GPU-Freigabe und Scheduling mit HAMi",
         "usersLabel": "Unsere Anwender",
