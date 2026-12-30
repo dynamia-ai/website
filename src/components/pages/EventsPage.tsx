@@ -16,11 +16,36 @@ interface EventItem {
   ctaKey?: string;
   image: string;
   imageAltKey: string;
+  coverAspectRatio?: string;
+  imagePosition?: string;
   portrait?: boolean;
   captionKey?: string;
 }
 
 const EVENTS: EventItem[] = [
+  {
+    slug: 'dynamia-moore-threads-mdc-2026-preview',
+    titleKey: 'items.mooreThreadsMdc2026.title',
+    dateKey: 'items.mooreThreadsMdc2026.date',
+    placeKey: 'places.beijing',
+    bodyKey: 'items.mooreThreadsMdc2026.body',
+    ctaKey: 'ui.readPreview',
+    image: '/images/events/dynamia-moore-threads-mdc-2026-preview/mdc-2026-cover.webp',
+    imageAltKey: 'items.mooreThreadsMdc2026.photoAlt',
+    coverAspectRatio: '47 / 20',
+    imagePosition: 'left center',
+  },
+  {
+    slug: 'dynamia-metax-maca-2026-recap',
+    titleKey: 'items.metaxMaca2026.title',
+    dateKey: 'items.metaxMaca2026.date',
+    placeKey: 'places.beijing',
+    bodyKey: 'items.metaxMaca2026.body',
+    ctaKey: 'ui.readRecap',
+    image: '/images/events/dynamia-metax-maca-2026-recap/maca-2026-group-photo.jpg',
+    imageAltKey: 'items.metaxMaca2026.photoAlt',
+    coverAspectRatio: '47 / 20',
+  },
   {
     slug: 'kubecon-na-2026-ai-infrastructure-notes',
     titleKey: 'items.kubeconNaNotes.title',
@@ -161,6 +186,9 @@ export default async function EventsPage() {
               const coverClass = event.portrait
                 ? 'event-cover event-photo event-photo-portrait'
                 : 'event-cover event-photo';
+              const coverStyle = event.coverAspectRatio ? {aspectRatio: event.coverAspectRatio} : undefined;
+              const imageStyle = event.imagePosition ? {objectPosition: event.imagePosition} : undefined;
+              const coverImage = <img src={event.image} alt={t(event.imageAltKey)} loading="lazy" style={imageStyle} />;
 
               return (
                 <article className="event-row" key={event.slug + event.titleKey}>
@@ -184,12 +212,12 @@ export default async function EventsPage() {
                   </div>
                   <figure className="event-photo-figure">
                     {href ? (
-                      <Link className={coverClass} href={href} aria-label={t(event.titleKey)}>
-                        <img src={event.image} alt={t(event.imageAltKey)} loading="lazy" />
+                      <Link className={coverClass} href={href} aria-label={t(event.titleKey)} style={coverStyle}>
+                        {coverImage}
                       </Link>
                     ) : (
-                      <div className={coverClass}>
-                        <img src={event.image} alt={t(event.imageAltKey)} loading="lazy" />
+                      <div className={coverClass} style={coverStyle}>
+                        {coverImage}
                       </div>
                     )}
                     {event.captionKey ? <figcaption>{t(event.captionKey)}</figcaption> : null}

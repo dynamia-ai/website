@@ -3,6 +3,8 @@
  * When adding an event article, update this list once.
  */
 export const EVENT_ARTICLE_SLUGS = [
+  "dynamia-moore-threads-mdc-2026-preview",
+  "dynamia-metax-maca-2026-recap",
   "kubecon-na-2026-ai-infrastructure-notes",
   "dynamia-red-hat-openshift-livestream",
   "hami-incubating-community-night",
