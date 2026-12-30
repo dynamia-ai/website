@@ -2300,6 +2300,18 @@
         "readPreview": "Veranstaltungsvorschau lesen"
       },
       "items": {
+        "mooreThreadsMdc2026": {
+          "title": "Von der GPU zum Token: Treffen Sie Dynamia auf der MDC 2026 von Moore Threads",
+          "body": "Ein Einblick in HAMis Inferenz-Scheduling auf unterschiedlichen Geräten und die weltweite Open-Source-Zusammenarbeit dahinter.",
+          "photoAlt": "Querformatiges Veranstaltungsbanner „Von der GPU zum Token“ für die MDC 2026 von Moore Threads",
+          "date": "29.–30.12.2026 · Veranstaltungsankündigung"
+        },
+        "metaxMaca2026": {
+          "title": "Dynamia zeigt auf der MetaX MACA 2026, wie sich heterogene Rechenressourcen einplanen lassen",
+          "body": "Mengxuan Li zeigt, wie HAMi GPU-Sharing und topologiebewusstes Scheduling auf MetaX-GPUs umsetzt.",
+          "photoAlt": "Gruppenfoto der Teilnehmenden der MetaX MACA 2026",
+          "date": "26.12.2026 · Veranstaltungsrückblick"
+        },
         "kubeconNaNotes": {
           "title": "Notizen von der KubeCon NA 2026: Eine neue KI-Infrastrukturlandschaft im offenen Ökosystem",
           "body": "Von Salt Lake City berichtet Dynamia-Mitgründer und HAMi-Autor Mengxuan Li über Open-Source-Zusammenarbeit, heterogenes Rechenressourcenmanagement und die Entwicklung der KI-Infrastruktur.",

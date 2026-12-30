@@ -2604,6 +2604,18 @@
         "readPreview": "阅读活动预告"
       },
       "items": {
+        "mooreThreadsMdc2026": {
+          "title": "从 GPU 到 Token，密瓜智能邀你相约摩尔线程 MDC 2026",
+          "body": "分享 HAMi 的异构推理调度实践与全球开源协作故事。",
+          "photoAlt": "摩尔线程 MDC 2026「从 GPU 到 Token」横版海报",
+          "date": "2026.12.29—12.30 · 活动预告"
+        },
+        "metaxMaca2026": {
+          "title": "密瓜智能出席沐曦 MACA 开源年会，分享异构算力调度实践",
+          "body": "李孟轩分享 HAMi 在沐曦 GPU 上的资源共享与拓扑感知调度实践。",
+          "photoAlt": "沐曦 MACA 2026 开源年会参与者合影",
+          "date": "2026.12.26 · 活动回顾"
+        },
         "kubeconNaNotes": {
           "title": "KubeCon NA 2026 手记：开放生态下的 AI 基础设施新格局",
           "body": "密瓜智能联合创始人、HAMi 作者李孟轩从盐湖城现场出发，分享对开源协作、异构算力管理与 AI 基础设施演进的观察。",
