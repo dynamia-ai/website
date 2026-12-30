@@ -1,4 +1,5 @@
 import {getLocale, getTranslations} from 'next-intl/server';
+import CommunityHeroCarousel from '@/components/pages/CommunityHeroCarousel';
 import CommunityWeChatCard from '@/components/pages/CommunityWeChatCard';
 import SiteArrow from '@/components/layout/SiteArrow';
 import {localizedPath} from '@/utils/i18n';
@@ -34,7 +35,7 @@ export default async function CommunityPage() {
 
   return (
     <>
-      <section className="community-page-hero">
+      <CommunityHeroCarousel locale={locale} className="community-page-hero">
         <div className="wrap">
           <div className="eyebrow">{t('hero.eyebrow')}</div>
           <h1>
@@ -44,7 +45,7 @@ export default async function CommunityPage() {
           </h1>
           <p>{t('hero.lead')}</p>
         </div>
-      </section>
+      </CommunityHeroCarousel>
 
       <div className="wrap community-questions">
         <section className="community-question" id="what-is-hami">
