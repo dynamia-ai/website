@@ -8,19 +8,26 @@ export function formatPulls(pulls: number): string {
   return `${new Intl.NumberFormat('en-US').format(Math.floor(pulls / 1000))}K`;
 }
 
-export async function fetchHamiLiveStats(): Promise<HamiLiveStats> {
-  const empty: HamiLiveStats = {stars: null, contributors: null, pulls: null};
+async function fetchStats(path: string): Promise<Record<string, unknown> | null> {
   try {
-    const [github, community] = await Promise.all([
-      fetch('/api/github/hami').then((r) => (r.ok ? r.json() : null)).catch(() => null),
-      fetch('/api/community/hami').then((r) => (r.ok ? r.json() : null)).catch(() => null),
-    ]);
-    return {
-      stars: github?.stars != null ? Number(github.stars) : null,
-      contributors: community?.contributors != null ? Number(community.contributors) : null,
-      pulls: community?.pulls != null ? Number(community.pulls) : null,
-    };
+    const response = await fetch(path);
+    return response.ok ? await response.json() : null;
   } catch {
-    return empty;
+    return null;
   }
+}
+
+export async function fetchHamiStars(): Promise<number | null> {
+  const github = await fetchStats('/api/github/hami');
+  const stars = github?.stars;
+  if (github?.stale || typeof stars !== 'number' || !Number.isSafeInteger(stars) || stars < 0) return null;
+  return stars;
+}
+
+export async function fetchHamiCommunityStats(): Promise<Omit<HamiLiveStats, 'stars'>> {
+  const community = await fetchStats('/api/community/hami');
+  return {
+    contributors: community?.contributors != null ? Number(community.contributors) : null,
+    pulls: community?.pulls != null ? Number(community.pulls) : null,
+  };
 }

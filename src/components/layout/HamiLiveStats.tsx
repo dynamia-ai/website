@@ -2,27 +2,21 @@
 
 import {createContext, useContext, useEffect, useState, type ReactNode} from 'react';
 import {useFormatter, useTranslations} from 'next-intl';
-import seed from '@/data/hami-metrics-cache.json';
-import {fetchHamiLiveStats, formatPulls, type HamiLiveStats} from '@/lib/site/hamiLiveStats';
+import {fetchHamiCommunityStats, fetchHamiStars, formatPulls, type HamiLiveStats} from '@/lib/site/hamiLiveStats';
 
-const HamiLiveStatsContext = createContext<HamiLiveStats>({
-  stars: null,
-  contributors: null,
-  pulls: null,
-});
+const emptyStats: HamiLiveStats = {stars: null, contributors: null, pulls: null};
+const HamiLiveStatsContext = createContext(emptyStats);
 
 export function HamiLiveStatsProvider({children}: {children: ReactNode}) {
-  const [stats, setStats] = useState<HamiLiveStats>({
-    stars: null,
-    contributors: null,
-    pulls: null,
-  });
+  const [stats, setStats] = useState(emptyStats);
 
   useEffect(() => {
     let cancelled = false;
-    fetchHamiLiveStats().then((next) => {
-      if (!cancelled) setStats(next);
-    });
+    function update(next: Partial<HamiLiveStats>) {
+      if (!cancelled) setStats((current) => ({...current, ...next}));
+    }
+    fetchHamiStars().then((stars) => update({stars}));
+    fetchHamiCommunityStats().then(update);
     return () => {
       cancelled = true;
     };
@@ -31,22 +25,21 @@ export function HamiLiveStatsProvider({children}: {children: ReactNode}) {
   return <HamiLiveStatsContext.Provider value={stats}>{children}</HamiLiveStatsContext.Provider>;
 }
 
-type StatKind = 'stars' | 'contributors' | 'pulls';
-
 interface HamiLiveStatProps {
-  kind: StatKind;
+  kind: keyof HamiLiveStats;
   className?: string;
   'aria-hidden'?: boolean | 'true' | 'false';
 }
 
 export function HamiLiveStat({kind, className, ...rest}: HamiLiveStatProps) {
-  const stats = useContext(HamiLiveStatsContext);
+  const count = useContext(HamiLiveStatsContext)[kind];
   const t = useTranslations('sitePages.home.ui');
   const format = useFormatter();
-  let value = t('emDash');
-  if (kind === 'stars') value = format.number(stats.stars ?? seed.stars);
-  if (kind === 'contributors' && stats.contributors != null) value = String(stats.contributors);
-  if (kind === 'pulls' && stats.pulls != null) value = formatPulls(stats.pulls);
+  let value: string;
+  if (count == null) value = t(kind === 'stars' ? 'starPlaceholder' : 'emDash');
+  else if (kind === 'stars') value = format.number(count);
+  else if (kind === 'pulls') value = formatPulls(count);
+  else value = String(count);
   return (
     <span className={className} {...rest}>
       {value}

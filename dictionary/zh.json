@@ -1224,6 +1224,7 @@
     "home": {
       "ui": {
         "emDash": "—",
+        "starPlaceholder": "-",
         "star": "★",
         "hami": "HAMi",
         "viewDetails": "查看详情"

@@ -884,6 +884,9 @@
 .site-root .home-hero .hero-grid .actions .star-proof b {
   font-size: 16px;
   line-height: 24px;
+  min-width: 4.5ch;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
 }
 
 /* from site.css L1066-L1066 */

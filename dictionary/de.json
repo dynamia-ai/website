@@ -920,6 +920,7 @@
     "home": {
       "ui": {
         "emDash": "—",
+        "starPlaceholder": "-",
         "star": "★",
         "hami": "HAMi",
         "viewDetails": "Details ansehen"

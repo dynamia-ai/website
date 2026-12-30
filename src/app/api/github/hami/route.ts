@@ -1,20 +1,24 @@
 import {NextResponse} from 'next/server';
-import seed from '@/data/hami-metrics-cache.json';
 import {fetchHamiGithubStars} from '@/lib/site/hamiGithubStars';
 
 export const dynamic = 'force-dynamic';
 
+interface StarSnapshot {
+  stars: number;
+  fetchedAt: string;
+}
+
 const TTL = 60_000;
-let snapshot = {stars: seed.stars, fetchedAt: seed.fetchedAt, stale: true};
+let snapshot: StarSnapshot | null = null;
 let nextRefreshAt = 0;
 let inflight: Promise<void> | null = null;
 
 async function refresh() {
   try {
     const stars = await fetchHamiGithubStars();
-    snapshot = {stars, fetchedAt: new Date().toISOString(), stale: false};
+    snapshot = {stars, fetchedAt: new Date().toISOString()};
   } catch {
-    snapshot.stale = true;
+    snapshot = null;
   } finally {
     nextRefreshAt = Date.now() + TTL;
     inflight = null;
@@ -26,5 +30,8 @@ export async function GET() {
     inflight ??= refresh();
     await inflight;
   }
-  return NextResponse.json(snapshot, {headers: {'Cache-Control': 'no-store'}});
+  return NextResponse.json(
+    {stars: snapshot?.stars ?? null, fetchedAt: snapshot?.fetchedAt ?? null, stale: snapshot === null},
+    {headers: {'Cache-Control': 'no-store'}},
+  );
 }
