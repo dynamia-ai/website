@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {fetchHamiGithubStars, HAMI_STAR_REPOSITORY_COUNT} from '../src/lib/site/hamiGithubStars.ts';
+import {fetchHamiStars} from '../src/lib/site/hamiLiveStats.ts';
 
-// Fixed snapshot so refreshing the site's fallback data does not change the expected total.
+// Fixed repository counts keep the expected sum independent of live GitHub data.
 const repos = Object.entries({
   HAMi: 5642,
   'HAMi-core': 365,
@@ -57,13 +58,38 @@ test('counts each repository once across pages and includes new stars on zero-st
   assert.equal(await fetchHamiGithubStars(), 6465);
 });
 
-test('rejects incomplete or invalid totals so the route can keep its last good snapshot', async (t) => {
-  t.mock.method(globalThis, 'fetch', async () => Response.json(repos.slice(0, -1)));
+test('rejects incomplete repository lists and invalid star counts', async (t) => {
+  let data = repos.slice(0, -1);
+  t.mock.method(globalThis, 'fetch', async () => Response.json(data));
   await assert.rejects(fetchHamiGithubStars(), /Incomplete/);
   for (const count of [-1, 1.5, null, '5']) {
-    t.mock.method(globalThis, 'fetch', async () => Response.json([
-      {...repos[0], stargazers_count: count}, ...repos.slice(1),
-    ]));
+    data = [{...repos[0], stargazers_count: count}, ...repos.slice(1)];
     await assert.rejects(fetchHamiGithubStars(), /Invalid star count/);
   }
+});
+
+test('the client ignores a previous total when it becomes stale', async (t) => {
+  const data = {stars: 6462, stale: false};
+  const request = t.mock.method(globalThis, 'fetch', async () => Response.json(data));
+  assert.equal(await fetchHamiStars(), 6462);
+  assert.equal(request.mock.calls[0].arguments[0], '/api/github/hami');
+  data.stale = true;
+  assert.equal(await fetchHamiStars(), null);
+});
+
+test('the client accepts zero and rejects invalid star counts', async (t) => {
+  const data = {stars: 0, stale: false};
+  t.mock.method(globalThis, 'fetch', async () => Response.json(data));
+  assert.equal(await fetchHamiStars(), 0);
+  for (const stars of [-1, 1.5, null, '5', undefined, Number.MAX_SAFE_INTEGER + 1]) {
+    data.stars = stars;
+    assert.equal(await fetchHamiStars(), null, String(stars));
+  }
+});
+
+test('the client returns null on HTTP and network errors', async (t) => {
+  const request = t.mock.method(globalThis, 'fetch', async () => Response.json({stars: 6462, stale: false}, {status: 503}));
+  assert.equal(await fetchHamiStars(), null);
+  request.mock.mockImplementation(async () => { throw new TypeError('Network error'); });
+  assert.equal(await fetchHamiStars(), null);
 });
