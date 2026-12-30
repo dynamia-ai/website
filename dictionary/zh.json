@@ -2283,6 +2283,19 @@
         "hami": "01 / HAMi",
         "relation": "02 / DYNAMIA × HAMi",
         "channels": "03 / STAY CONNECTED"
+      },
+      "yearbookBanner": {
+        "href": "https://yearbook.project-hami.io/2026/zh",
+        "eyebrow": "HAMi 社区",
+        "title": "2026",
+        "name": "社区年鉴",
+        "description": "这一年，我们一起给 HAMi 带来了哪些变化？\n翻开年鉴，看看大家的故事。",
+        "cta": "翻阅年鉴",
+        "wrapped": "个人年度报告",
+        "carouselLabel": "HAMi 社区精选",
+        "communitySlide": "HAMi 社区",
+        "previousSlide": "上一页",
+        "nextSlide": "下一页"
       }
     },
     "about": {

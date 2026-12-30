@@ -1979,6 +1979,19 @@
         "hami": "01 / HAMi",
         "relation": "02 / DYNAMIA × HAMi",
         "channels": "03 / STAY CONNECTED"
+      },
+      "yearbookBanner": {
+        "href": "https://yearbook.project-hami.io/2026/",
+        "eyebrow": "HAMi Community",
+        "title": "2026",
+        "name": "Jahrbuch",
+        "description": "Ein Jahr GPU-Sharing auf Kubernetes – erzählt von den Menschen, die HAMi entwickelt haben.",
+        "cta": "Jahrbuch lesen",
+        "wrapped": "Mein Rückblick",
+        "carouselLabel": "HAMi Community-Highlights",
+        "communitySlide": "Community",
+        "previousSlide": "Vorherige Folie",
+        "nextSlide": "Nächste Folie"
       }
     },
     "about": {
