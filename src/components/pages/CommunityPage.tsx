@@ -35,7 +35,7 @@ export default async function CommunityPage() {
 
   return (
     <>
-      <CommunityHeroCarousel locale={locale} className="community-page-hero">
+      <CommunityHeroCarousel className="community-page-hero">
         <div className="wrap">
           <div className="eyebrow">{t('hero.eyebrow')}</div>
           <h1>

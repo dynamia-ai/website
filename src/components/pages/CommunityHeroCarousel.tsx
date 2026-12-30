@@ -2,6 +2,7 @@
 
 import type {ReactNode, TouchEvent} from 'react';
 import {useEffect, useRef, useState} from 'react';
+import {useLocale, useTranslations} from 'next-intl';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {faGithub} from '@fortawesome/free-brands-svg-icons';
 import {
@@ -10,46 +11,28 @@ import {
   faChevronLeft,
   faChevronRight,
 } from '@fortawesome/free-solid-svg-icons';
-import type {YearbookBannerCopy} from '@/data/communityYearbookBanner';
-import {getCommunityYearbookBanner} from '@/data/communityYearbookBanner';
+import {COMMUNITY_YEARBOOK_BANNER} from '@/data/communityYearbookBanner';
 import styles from './CommunityHeroCarousel.module.css';
 
-const SLIDE_MS = 4000;
-
 interface CommunityHeroCarouselProps {
-  locale: string;
   className: string;
   children: ReactNode;
 }
 
 export default function CommunityHeroCarousel({
-  locale,
   className,
   children,
 }: CommunityHeroCarouselProps) {
-  const banner = getCommunityYearbookBanner(locale);
-  if (!banner) return <section className={className}>{children}</section>;
+  if (!COMMUNITY_YEARBOOK_BANNER.enabled) {
+    return <section className={className}>{children}</section>;
+  }
 
-  return (
-    <RotatingHero
-      key={banner.href}
-      className={className}
-      banner={banner}
-      zh={locale === 'zh'}
-    >
-      {children}
-    </RotatingHero>
-  );
+  return <RotatingHero className={className}>{children}</RotatingHero>;
 }
 
-interface RotatingHeroProps {
-  className: string;
-  banner: YearbookBannerCopy;
-  zh: boolean;
-  children: ReactNode;
-}
-
-function RotatingHero({className, banner, zh, children}: RotatingHeroProps) {
+function RotatingHero({className, children}: CommunityHeroCarouselProps) {
+  const locale = useLocale();
+  const t = useTranslations('sitePages.community.yearbookBanner');
   const art = useRef<HTMLImageElement | null>(null);
   const touch = useRef<{clientX: number; clientY: number} | null>(null);
   const [failed, setFailed] = useState(false);
@@ -73,7 +56,7 @@ function RotatingHero({className, banner, zh, children}: RotatingHeroProps) {
 
   useEffect(() => {
     if (failed || reducedMotion || hovered || focused) return;
-    const timer = window.setTimeout(flip, SLIDE_MS);
+    const timer = window.setTimeout(flip, COMMUNITY_YEARBOOK_BANNER.slideMs);
     return () => window.clearTimeout(timer);
   }, [failed, reducedMotion, hovered, focused, yearbook]);
 
@@ -89,10 +72,13 @@ function RotatingHero({className, banner, zh, children}: RotatingHeroProps) {
     if (dx > 42 && dx > dy * 1.35) flip();
   }
 
+  const href = t('href');
+  const bannerName = t('name');
+
   return (
     <section
       className={styles.carousel}
-      aria-label="HAMi Community"
+      aria-label={t('carouselLabel')}
       onPointerEnter={(event) => setHovered(event.pointerType === 'mouse')}
       onPointerLeave={() => setHovered(false)}
       onFocus={(event) => setFocused(event.target.matches(':focus-visible'))}
@@ -112,25 +98,25 @@ function RotatingHero({className, banner, zh, children}: RotatingHeroProps) {
       <div className={styles.banner} inert={!yearbook}>
         <div className={styles.inner}>
           <div className={styles.copy}>
-            <div className={styles.eyebrow}>{banner.eyebrow}</div>
-            <h2 lang={zh ? 'zh' : 'en'}>
-              <span>{banner.title}</span> {banner.name}
+            <div className={styles.eyebrow}>{t('eyebrow')}</div>
+            <h2 lang={locale}>
+              <span>{t('title')}</span> {bannerName}
             </h2>
-            <p lang={zh ? 'zh' : 'en'}>{banner.description}</p>
+            <p lang={locale}>{t('description')}</p>
             <div className={styles.links}>
-              <a href={banner.href} target="_blank" rel="noopener noreferrer">
-                {banner.cta} <FontAwesomeIcon icon={faArrowRight} />
+              <a href={href} target="_blank" rel="noopener noreferrer">
+                {t('cta')} <FontAwesomeIcon icon={faArrowRight} />
               </a>
-              <a href={`${banner.href}#wrapped`} target="_blank" rel="noopener noreferrer">
+              <a href={`${href}#wrapped`} target="_blank" rel="noopener noreferrer">
                 <FontAwesomeIcon icon={faGithub} />
-                {banner.wrapped} <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
+                {t('wrapped')} <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
               </a>
             </div>
           </div>
           <img
             ref={art}
             className={styles.art}
-            src={banner.image}
+            src={COMMUNITY_YEARBOOK_BANNER.image}
             alt=""
             width={1302}
             height={1300}
@@ -152,10 +138,10 @@ function RotatingHero({className, banner, zh, children}: RotatingHeroProps) {
           }
         }}
       >
-        <button type="button" aria-label={zh ? '上一页' : 'Previous page'} onClick={flip}>
+        <button type="button" aria-label={t('previousSlide')} onClick={flip}>
           <FontAwesomeIcon icon={faChevronLeft} />
         </button>
-        {[banner.name, zh ? 'HAMi 社区' : 'Community'].map((label, index) => (
+        {[bannerName, t('communitySlide')].map((label, index) => (
           <button
             key={label}
             type="button"
@@ -165,7 +151,7 @@ function RotatingHero({className, banner, zh, children}: RotatingHeroProps) {
             onClick={() => setYearbook(index === 0)}
           />
         ))}
-        <button type="button" aria-label={zh ? '下一页' : 'Next page'} onClick={flip}>
+        <button type="button" aria-label={t('nextSlide')} onClick={flip}>
           <FontAwesomeIcon icon={faChevronRight} />
         </button>
       </div>
