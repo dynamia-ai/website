@@ -974,6 +974,21 @@
         "title": "GPU 资源池",
         "description": "Dynamia HAMi 企业版与平台版产品能力演示系列（四）：统一纳管 GPU 资源，提升分配效率与使用弹性。",
         "duration": "5:28"
+      },
+      "gpuSchedulingPolicies": {
+        "title": "GPU 调度策略",
+        "description": "Dynamia HAMi 企业版与平台版产品能力演示系列（五）：对比 Binpack 和 Spread 两种调度策略，查看任务集中或分散时 GPU 资源的分配情况。",
+        "duration": "6:46"
+      },
+      "workloadTemplates": {
+        "title": "工作负载模板",
+        "description": "Dynamia HAMi 企业版与平台版产品能力演示系列（六）：以自动驾驶道路目标识别为例，演示如何创建、保存和复用工作负载模板。",
+        "duration": "4:09"
+      },
+      "inferenceDeploymentMonitoring": {
+        "title": "推理服务部署与监控",
+        "description": "Dynamia HAMi 企业版与平台版产品能力演示系列（七）：演示如何部署和调用 PaddleOCR-VL，并在多门店集中上传证件时查看请求延迟、排队情况和 GPU 资源用量。",
+        "duration": "4:31"
       }
     }
   },

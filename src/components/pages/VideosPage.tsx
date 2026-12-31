@@ -32,6 +32,7 @@ export default async function VideosPage() {
         <div className="wrap">
           <div className="video-library">
             {localeVideos.map((video) => {
+              const cover = locale === 'zh' ? video.cover : video.coverEn ?? video.cover;
               const title = tVideos(`items.${video.itemKey}.title`);
               const description = tVideos(`items.${video.itemKey}.description`);
               const duration = tVideos(`items.${video.itemKey}.duration`);
@@ -43,9 +44,9 @@ export default async function VideosPage() {
                   aria-label={tVideos('watchAria', {title})}
                   key={video.id}
                 >
-                  <div className="video-cover">
-                    {video.cover ? (
-                      <img src={video.cover} alt="" loading="lazy" />
+                  <div className="video-cover" data-corner-controls={video.cornerControls}>
+                    {cover ? (
+                      <img src={cover} alt="" loading="lazy" />
                     ) : null}
                     <span className="video-play" aria-hidden={true}>
                       {t('ui.play')}

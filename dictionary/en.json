@@ -670,6 +670,21 @@
         "title": "GPU Resource Pool",
         "description": "Dynamia HAMi Enterprise & Platform demo series (4): manage GPUs in one pool to improve allocation efficiency and usage elasticity.",
         "duration": "5:28"
+      },
+      "gpuSchedulingPolicies": {
+        "title": "GPU Scheduling Policies",
+        "description": "Dynamia HAMi Enterprise & Platform demo series (5): compare how Binpack and Spread allocate GPU resources when workloads are packed together or distributed.",
+        "duration": "6:46"
+      },
+      "workloadTemplates": {
+        "title": "Workload Templates",
+        "description": "Dynamia HAMi Enterprise & Platform demo series (6): create, save and reuse workload templates for road object detection in autonomous driving.",
+        "duration": "4:09"
+      },
+      "inferenceDeploymentMonitoring": {
+        "title": "Inference Service Deployment and Monitoring",
+        "description": "Dynamia HAMi Enterprise & Platform demo series (7): deploy and call PaddleOCR-VL, then monitor latency, queues and GPU usage as multiple branches upload documents at once.",
+        "duration": "4:31"
       }
     }
   },
