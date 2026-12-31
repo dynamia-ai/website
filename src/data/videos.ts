@@ -4,6 +4,9 @@ export type VideoItemKey =
   | 'gpuSharing'
   | 'memoryAutoExpand'
   | 'priorityPreemption'
+  | 'gpuSchedulingPolicies'
+  | 'workloadTemplates'
+  | 'inferenceDeploymentMonitoring'
   | 'resourcePool';
 
 export interface Video {
@@ -15,6 +18,8 @@ export interface Video {
   videoType: 'native' | 'youtube' | 'bilibili';
   videoUrlEn?: string;
   videoTypeEn?: 'native' | 'youtube' | 'bilibili';
+  coverEn?: string;
+  cornerControls?: boolean;
 }
 
 export function getVideoSource(video: Video, locale: string) {
@@ -73,6 +78,30 @@ export const videos: Video[] = [
     itemKey: 'resourcePool',
     cover: '/images/videos/resource-pool.jpg',
     videoUrl: '//player.bilibili.com/player.html?bvid=BV1ZH1pzxE5w&autoplay=1&quality=80&danmaku=0',
+    videoType: 'bilibili',
+  },
+  {
+    id: 'gpu-scheduling-policies',
+    itemKey: 'gpuSchedulingPolicies',
+    cover: '/images/videos/gpu-scheduling-policies.jpg',
+    cornerControls: true,
+    videoUrl: '//player.bilibili.com/player.html?bvid=BV1XJkXztECZ&autoplay=1&quality=80&danmaku=0',
+    videoType: 'bilibili',
+  },
+  {
+    id: 'workload-templates',
+    itemKey: 'workloadTemplates',
+    cover: '/images/videos/workload-templates.jpg',
+    cornerControls: true,
+    videoUrl: '//player.bilibili.com/player.html?bvid=BV1Hv2Dz5Ewu&autoplay=1&quality=80&danmaku=0',
+    videoType: 'bilibili',
+  },
+  {
+    id: 'inference-deployment-monitoring',
+    itemKey: 'inferenceDeploymentMonitoring',
+    cover: '/images/videos/inference-deployment-monitoring.jpg',
+    cornerControls: true,
+    videoUrl: '//player.bilibili.com/player.html?bvid=BV1EB2DzGEdM&autoplay=1&quality=80&danmaku=0',
     videoType: 'bilibili',
   },
 ];
